@@ -5,7 +5,12 @@ if exist "%IDEA_MVN%" (
     set "PATH=%IDEA_MVN%;%PATH%"
 )
 
-cd /d "%~dp0frontend"
-echo [INFO] Starting JavaFX Desktop Application ...
+if exist "%~dp0pom.xml" (
+    cd /d "%~dp0"
+) else (
+    cd /d "%~dp0frontend"
+)
+
+echo [INFO] Starting JavaFX Desktop Frontend ...
 call mvn javafx:run
 pause

@@ -8,7 +8,12 @@ if exist "%IDEA_MVN%" (
 if "%DB_USERNAME%"=="" set DB_USERNAME=root
 if "%DB_PASSWORD%"=="" set DB_PASSWORD=
 
-cd /d "%~dp0backend"
+if exist "%~dp0pom.xml" (
+    cd /d "%~dp0"
+) else (
+    cd /d "%~dp0backend"
+)
+
 echo [INFO] Starting Spring Boot Backend on http://localhost:8080 ...
 call mvn spring-boot:run
 pause
