@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.library.fx.controller.LoginController"
+           styleClass="login-bg">
+    <HBox alignment="CENTER" spacing="30" maxWidth="1020" maxHeight="680">
+        <!-- Brand Info Sidebar -->
+        <VBox spacing="14" alignment="CENTER_LEFT" prefWidth="320" minWidth="280">
+            <Label text="Athena Library" style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+            <Label text="Student &amp; Faculty Library Portal" style="-fx-text-fill: #93c5fd; -fx-font-size: 16px;"/>
+            <Label text="Complete access to books, physical catalogue circulation, online reservations, course materials, and student feedback."
+                   wrapText="true" style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+            <VBox spacing="8" style="-fx-background-color: rgba(255,255,255,0.08); -fx-padding: 14; -fx-background-radius: 10;">
+                <Label text="Quick Demo Sign In" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                <GridPane hgap="8" vgap="6">
+                    <Button text="Admin" onAction="#fillAdminDemo" styleClass="btn-secondary" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Button text="Librarian" onAction="#fillLibrarianDemo" styleClass="btn-secondary" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Button text="Student" onAction="#fillStudentDemo" styleClass="btn-secondary" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Button text="Faculty" onAction="#fillFacultyDemo" styleClass="btn-secondary" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+
+        <!-- Auth Card -->
+        <VBox fx:id="rootBox" styleClass="card" prefWidth="640" spacing="10">
+            <TabPane fx:id="authTabs" tabClosingPolicy="UNAVAILABLE">
+                <!-- Sign In Tab -->
+                <Tab fx:id="tabSignIn" text="Sign In">
+                    <VBox spacing="14">
+                        <padding><Insets top="18" right="10" bottom="10" left="10"/></padding>
+                        <Label text="Welcome back" styleClass="page-title"/>
+                        <Label text="Sign in with your university account or staff credentials" styleClass="muted-text"/>
+                        <VBox spacing="4">
+                            <Label text="University Email / Login ID" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="loginEmailField" promptText="student@library.com"/>
+                        </VBox>
+                        <VBox spacing="4">
+                            <Label text="Password" style="-fx-font-weight: bold;"/>
+                            <PasswordField fx:id="loginPasswordField" promptText="Enter password" onAction="#handleLogin"/>
+                        </VBox>
+                        <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin"
+                                styleClass="btn-primary" maxWidth="Infinity" prefHeight="38"/>
+                    </VBox>
+                </Tab>
+
+                <!-- Student / Faculty Registration Tab -->
+                <Tab fx:id="tabRegister" text="Student / Faculty Registration">
+                    <ScrollPane fitToWidth="true" prefHeight="480" style="-fx-background-color: transparent;">
+                        <VBox spacing="10" style="-fx-padding: 10 14 10 4;">
+                            <Label text="Student / Faculty Registration" styleClass="page-title"/>
+                            <Label text="Complete your details to request library access. All fields are kept available." styleClass="muted-text"/>
+
+                            <!-- 2-Column Registration Grid matching the design -->
+                            <GridPane hgap="14" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+
+                                <!-- Row 0: User Type -->
+                                <VBox spacing="3" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                    <Label text="Registration Type *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regUserTypeCombo" maxWidth="Infinity"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                    <Label text="Gender *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regGenderCombo" maxWidth="Infinity"/>
+                                </VBox>
+
+                                <!-- Row 1: Full name & Father's name -->
+                                <VBox spacing="3" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                    <Label text="Full name *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regFullNameField" promptText="Enter full name"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                    <Label text="Father's name" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regFatherNameField" promptText="Enter father's name"/>
+                                </VBox>
+
+                                <!-- Row 2: Enrollment number & Course -->
+                                <VBox spacing="3" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                                    <Label text="Enrollment / Roll number *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regEnrollmentField" promptText="e.g. UNIV/2026/CS/101"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                    <Label text="Course *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regCourseCombo" maxWidth="Infinity"/>
+                                </VBox>
+
+                                <!-- Row 3: Department & Year -->
+                                <VBox spacing="3" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                                    <Label text="Department *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regDepartmentCombo" maxWidth="Infinity"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                                    <Label text="Year *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regYearCombo" maxWidth="Infinity"/>
+                                </VBox>
+
+                                <!-- Row 4: Semester & State -->
+                                <VBox spacing="3" GridPane.rowIndex="4" GridPane.columnIndex="0">
+                                    <Label text="Semester *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regSemesterCombo" maxWidth="Infinity"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                    <Label text="State / Union Territory *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <ComboBox fx:id="regStateCombo" maxWidth="Infinity"/>
+                                </VBox>
+
+                                <!-- Row 5: Address & District -->
+                                <VBox spacing="3" GridPane.rowIndex="5" GridPane.columnIndex="0">
+                                    <Label text="Address" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regAddressField" promptText="Residential address"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                                    <Label text="District" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regDistrictField" promptText="District name"/>
+                                </VBox>
+
+                                <!-- Row 6: Aadhaar ID & Mobile number -->
+                                <VBox spacing="3" GridPane.rowIndex="6" GridPane.columnIndex="0">
+                                    <Label text="Aadhaar ID (optional)" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regAadhaarField" promptText="12-digit Aadhaar number"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                                    <Label text="Mobile number *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regPhoneField" promptText="10-digit mobile number"/>
+                                </VBox>
+
+                                <!-- Row 7: University email -->
+                                <VBox spacing="3" GridPane.rowIndex="7" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                                    <Label text="University email *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <TextField fx:id="regEmailField" promptText="student@library.com"/>
+                                </VBox>
+
+                                <!-- Row 8: Password & Confirm password -->
+                                <VBox spacing="3" GridPane.rowIndex="8" GridPane.columnIndex="0">
+                                    <Label text="Password (minimum 8 characters) *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <PasswordField fx:id="regPasswordField" promptText="Create password"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                                    <Label text="Confirm password *" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                    <PasswordField fx:id="regConfirmPasswordField" promptText="Repeat password"/>
+                                </VBox>
+                            </GridPane>
+
+                            <!-- Verification checkbox -->
+                            <CheckBox fx:id="regAgreeCheck" text="I agree to share these details for library registration and verification."
+                                      style="-fx-font-size: 12px; -fx-padding: 4 0;"/>
+
+                            <!-- Action Buttons -->
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Button fx:id="registerButton" text="Submit registration" onAction="#handleRegister"
+                                        styleClass="btn-primary" prefHeight="38"/>
+                                <Button text="Already registered? Sign in" onAction="#switchToSignIn"
+                                        styleClass="btn-secondary" prefHeight="38"/>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </TabPane>
+
+            <!-- Status Banner & Spinner -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <ProgressIndicator fx:id="loadingIndicator" prefWidth="20" prefHeight="20"/>
+                <Label fx:id="statusLabel" wrapText="true" maxWidth="580"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</StackPane>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.CatalogueController" spacing="14">
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by title, author, or ISBN..." prefWidth="280" onAction="#handleSearch"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="190" onAction="#handleSearch"/>
+        <CheckBox fx:id="availableOnlyCheck" text="Available Only" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="View Details" onAction="#handleViewDetails" styleClass="btn-secondary"/>
+        <Button text="✓ Issue / Borrow" onAction="#handleQuickBorrow" styleClass="btn-success" style="-fx-font-weight: bold;"/>
+        <Button fx:id="addBookBtn" text="+ Add Book" onAction="#handleAddBook" styleClass="btn-primary"/>
+        <Button fx:id="editBookBtn" text="Edit" onAction="#handleEditBook" styleClass="btn-secondary"/>
+        <Button fx:id="deleteBookBtn" text="Delete" onAction="#handleDeleteBook" styleClass="btn-danger"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="booksTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="130"/>
+                <TableColumn fx:id="colTitle" text="Title" prefWidth="260"/>
+                <TableColumn fx:id="colAuthor" text="Author" prefWidth="180"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="140"/>
+                <TableColumn fx:id="colShelf" text="Shelf" prefWidth="90"/>
+                <TableColumn fx:id="colAvailability" text="Availability" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="muted-text"/>
+            <Button text="Previous" onAction="#prevPage" styleClass="btn-secondary"/>
+            <Button text="Next" onAction="#nextPage" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

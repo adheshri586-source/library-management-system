@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.ReportsController" spacing="14">
+    <HBox styleClass="card" alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="summaryBannerLabel" text="Loading summary..." style="-fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh Reports" onAction="#loadReports" styleClass="btn-primary"/>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Overdue Books Report">
+            <VBox styleClass="card" spacing="10">
+                <TableView fx:id="overdueTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colOverBook" text="Book Title" prefWidth="300"/>
+                        <TableColumn fx:id="colOverMember" text="Member" prefWidth="220"/>
+                        <TableColumn fx:id="colOverDueDate" text="Due Date" prefWidth="140"/>
+                        <TableColumn fx:id="colOverDays" text="Overdue By" prefWidth="140"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        <Tab text="Borrowing Activity Report">
+            <VBox styleClass="card" spacing="10">
+                <TableView fx:id="activityTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colActBook" text="Book Title" prefWidth="300"/>
+                        <TableColumn fx:id="colActMember" text="Member" prefWidth="220"/>
+                        <TableColumn fx:id="colActIssued" text="Issue Date" prefWidth="140"/>
+                        <TableColumn fx:id="colActStatus" text="Status" prefWidth="140"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.MembersController" spacing="14">
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search name, enrollment, email, or code..." prefWidth="280" onAction="#handleSearch"/>
+        <ComboBox fx:id="roleFilter" prefWidth="150" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Register Student / Faculty" onAction="#handleAddUser" styleClass="btn-success"/>
+        <Button text="Edit Selected" onAction="#handleEditUser" styleClass="btn-secondary"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCode" text="ID / Code" prefWidth="100"/>
+                <TableColumn fx:id="colName" text="Full Name" prefWidth="170"/>
+                <TableColumn fx:id="colRole" text="Type" prefWidth="95"/>
+                <TableColumn fx:id="colEnroll" text="Enrollment No" prefWidth="130"/>
+                <TableColumn fx:id="colDept" text="Department" prefWidth="130"/>
+                <TableColumn fx:id="colCourse" text="Course" prefWidth="90"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
+                <TableColumn fx:id="colPhone" text="Mobile" prefWidth="110"/>
+                <TableColumn fx:id="colLoans" text="Active Loans" prefWidth="90"/>
+                <TableColumn fx:id="colFines" text="Fines" prefWidth="80"/>
+                <TableColumn fx:id="colActive" text="Status" prefWidth="75"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="muted-text"/>
+            <Button text="Previous" onAction="#prevPage" styleClass="btn-secondary"/>
+            <Button text="Next" onAction="#nextPage" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

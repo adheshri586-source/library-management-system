@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.library.fx.controller.SettingsController" fitToWidth="true">
+    <VBox spacing="18" style="-fx-padding: 4;">
+        <VBox styleClass="card" spacing="12">
+            <Label text="My Profile" styleClass="section-title"/>
+            <GridPane hgap="14" vgap="10">
+                <Label text="Full Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="profileNameField" prefWidth="320" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="profileEmailField" editable="false" prefWidth="320" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Phone:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="profilePhoneField" prefWidth="320" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Address:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="profileAddressField" prefWidth="320" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Button text="Save Profile" onAction="#handleSaveProfile" styleClass="btn-primary"/>
+        </VBox>
+
+        <VBox fx:id="adminSettingsCard" styleClass="card" spacing="12">
+            <Label text="Library Circulation &amp; Fine Rules (Admin)" styleClass="section-title"/>
+            <GridPane hgap="14" vgap="10">
+                <Label text="Loan Duration (Days):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="loanDurationField" prefWidth="160" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Max Loans per Member:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="maxLoansField" prefWidth="160" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Max Renewals:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="maxRenewalsField" prefWidth="160" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Daily Fine Rate ($):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="dailyFineField" prefWidth="160" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Reservation Hold (Days):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="holdDaysField" prefWidth="160" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Button text="Save Library Settings" onAction="#handleSaveSettings" styleClass="btn-success"/>
+        </VBox>
+
+        <VBox fx:id="categoryCard" styleClass="card" spacing="12">
+            <Label text="Add Book Category" styleClass="section-title"/>
+            <HBox spacing="10">
+                <TextField fx:id="newCategoryNameField" promptText="Category Name" prefWidth="220"/>
+                <TextField fx:id="newCategoryDescField" promptText="Description" prefWidth="320"/>
+                <Button text="+ Add Category" onAction="#handleCreateCategory" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

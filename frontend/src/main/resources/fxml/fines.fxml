@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.FinesController" spacing="14">
+    <HBox fx:id="createFineBox" styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Record Fine:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="memberCombo" promptText="Select Member" prefWidth="220"/>
+        <TextField fx:id="amountField" promptText="Amount (e.g. 5.00)" prefWidth="130"/>
+        <TextField fx:id="reasonField" promptText="Reason (e.g. Damaged cover)" prefWidth="260"/>
+        <Button text="Record Fine" onAction="#handleCreateFine" styleClass="btn-primary"/>
+    </HBox>
+
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search member or reason..." prefWidth="240" onAction="#loadFines"/>
+        <ComboBox fx:id="statusFilter" prefWidth="140" onAction="#loadFines"/>
+        <Button text="Search" onAction="#loadFines" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="payBtn" text="Mark Paid" onAction="#handlePayFine" styleClass="btn-success"/>
+        <Button fx:id="waiveBtn" text="Waive Fine" onAction="#handleWaiveFine" styleClass="btn-secondary"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="finesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colMember" text="Member" prefWidth="180"/>
+                <TableColumn fx:id="colBook" text="Book" prefWidth="200"/>
+                <TableColumn fx:id="colAmount" text="Amount" prefWidth="100"/>
+                <TableColumn fx:id="colReason" text="Reason" prefWidth="260"/>
+                <TableColumn fx:id="colIssued" text="Issued Date" prefWidth="110"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

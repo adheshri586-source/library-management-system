@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.CirculationController" spacing="14">
+
+    <!-- Quick Issue & Return Toolbar -->
+    <HBox spacing="14">
+        <!-- Issue Book Card -->
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+            <Label fx:id="issueHeaderLabel" text="Issue / Borrow a Book" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="memberCombo" promptText="Select Member..." prefWidth="200"/>
+                <ComboBox fx:id="bookCombo" promptText="Select Book Title..." prefWidth="240" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="notesField" promptText="Notes (optional)" prefWidth="140"/>
+                <Button fx:id="issueBtn" text="✓ Issue Book" onAction="#handleIssueBook" styleClass="btn-success"/>
+            </HBox>
+        </VBox>
+
+        <!-- Quick Return by Barcode Card -->
+        <VBox fx:id="barcodeReturnCard" styleClass="card" spacing="8" prefWidth="380">
+            <Label text="Quick Return by Barcode" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="barcodeReturnField" promptText="Copy Barcode (e.g. BC-1001-1)" HBox.hgrow="ALWAYS" onAction="#handleReturnByBarcode"/>
+                <Button text="✓ Return" onAction="#handleReturnByBarcode" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Search & Filter Bar -->
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search book, barcode, or member..." prefWidth="260" onAction="#handleSearch"/>
+        <ComboBox fx:id="statusFilter" prefWidth="140" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="returnBtn" text="✓ Return Selected Book" onAction="#handleReturnLoan" styleClass="btn-primary" style="-fx-font-weight: bold;"/>
+        <Button text="↻ Renew Loan" onAction="#handleRenewLoan" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Loans Table -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="loansTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colBook" text="Book Title" prefWidth="220"/>
+                <TableColumn fx:id="colBarcode" text="Barcode" prefWidth="110"/>
+                <TableColumn fx:id="colMember" text="Member" prefWidth="150"/>
+                <TableColumn fx:id="colIssueDate" text="Issued" prefWidth="100"/>
+                <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="100"/>
+                <TableColumn fx:id="colReturnDate" text="Returned" prefWidth="100"/>
+                <TableColumn fx:id="colRenewals" text="Renewals" prefWidth="80"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="130"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="muted-text"/>
+            <Button text="Previous" onAction="#prevPage" styleClass="btn-secondary"/>
+            <Button text="Next" onAction="#nextPage" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

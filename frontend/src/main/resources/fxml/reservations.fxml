@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.ReservationsController" spacing="14">
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="bookCombo" promptText="Select Book to Reserve" prefWidth="260"/>
+        <Button text="Place Hold Request" onAction="#handleCreateReservation" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Search..." prefWidth="180" onAction="#loadReservations"/>
+        <ComboBox fx:id="statusFilter" prefWidth="130" onAction="#loadReservations"/>
+        <Button fx:id="fulfillBtn" text="Fulfill" onAction="#handleFulfill" styleClass="btn-success"/>
+        <Button text="Cancel" onAction="#handleCancel" styleClass="btn-danger"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colBook" text="Book Title" prefWidth="280"/>
+                <TableColumn fx:id="colMember" text="Member" prefWidth="200"/>
+                <TableColumn fx:id="colQueue" text="Queue Pos" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="130"/>
+                <TableColumn fx:id="colExpires" text="Hold Expires" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

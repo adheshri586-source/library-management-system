@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.BookDetailsController" spacing="16">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back to Catalogue" onAction="#handleBack" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Request / Reserve Book" onAction="#handleReserveBook" styleClass="btn-primary"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="8">
+        <Label fx:id="titleLabel" text="Book Title" styleClass="page-title"/>
+        <Label fx:id="metaLabel" styleClass="muted-text"/>
+        <Label fx:id="availabilityLabel" style="-fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+        <Separator/>
+        <Label fx:id="descriptionLabel" wrapText="true"/>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Physical Copies" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="newBarcodeField" promptText="New Copy Barcode" prefWidth="170"/>
+            <TextField fx:id="newConditionField" promptText="Condition Notes" prefWidth="180"/>
+            <Button fx:id="addCopyBtn" text="+ Add Copy" onAction="#handleAddCopy" styleClass="btn-success"/>
+        </HBox>
+        <TableView fx:id="copiesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colBarcode" text="Barcode" prefWidth="200"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="160"/>
+                <TableColumn fx:id="colCondition" text="Condition Notes" prefWidth="400"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

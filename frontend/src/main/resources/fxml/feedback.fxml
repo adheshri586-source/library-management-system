@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.library.fx.controller.FeedbackController" spacing="14">
+
+    <!-- Member Feedback Submission Card -->
+    <VBox fx:id="submitCard" styleClass="card" spacing="10">
+        <Label text="Submit Feedback or Suggestion" styleClass="section-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Category:"/>
+            <ComboBox fx:id="categoryCombo" prefWidth="150"/>
+            <Label text="Rating:"/>
+            <ComboBox fx:id="ratingCombo" prefWidth="90"/>
+            <Label text="Subject:"/>
+            <TextField fx:id="titleField" promptText="Brief title or subject..." prefWidth="300" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <HBox spacing="10" alignment="TOP_LEFT">
+            <TextArea fx:id="commentsArea" promptText="Write your feedback, book recommendation, or suggestion here..."
+                      prefRowCount="2" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="submitBtn" text="Submit Feedback" onAction="#handleSubmitFeedback" styleClass="btn-primary"
+                    prefHeight="60"/>
+        </HBox>
+    </VBox>
+
+    <!-- Staff Response Panel (Shown when a feedback row is selected by Admin/Librarian) -->
+    <VBox fx:id="staffActionCard" styleClass="card" spacing="8" style="-fx-border-color: #3b82f6; -fx-border-width: 2;">
+        <Label text="Review &amp; Respond to Selected Feedback" styleClass="section-title" style="-fx-text-fill: #1d4ed8;"/>
+        <Label fx:id="selectedFeedbackTitleLabel" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+        <Label fx:id="selectedFeedbackMemberLabel" styleClass="muted-text"/>
+        <Label fx:id="selectedFeedbackCommentsLabel" style="-fx-font-style: italic; -fx-text-fill: #334155;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextArea fx:id="responseArea" promptText="Write response or resolution message..." prefRowCount="2" HBox.hgrow="ALWAYS"/>
+            <VBox spacing="6">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="Status:"/>
+                    <ComboBox fx:id="responseStatusCombo" prefWidth="120"/>
+                </HBox>
+                <Button fx:id="sendResponseBtn" text="Save Response" onAction="#handleSendResponse" styleClass="btn-success" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Feedback List / History Section -->
+    <HBox fx:id="filterBox" styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search feedback or author..." prefWidth="240" onAction="#handleSearch"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="140" onAction="#handleSearch"/>
+        <ComboBox fx:id="statusFilter" prefWidth="130" onAction="#handleSearch"/>
+        <Button text="Search / Refresh" onAction="#handleSearch" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="muted-text"/>
+        <Button text="Previous" onAction="#prevPage" styleClass="btn-secondary"/>
+        <Button text="Next" onAction="#nextPage" styleClass="btn-secondary"/>
+    </HBox>
+
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="feedbackTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="130"/>
+                <TableColumn fx:id="colMember" text="Member" prefWidth="140"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="110"/>
+                <TableColumn fx:id="colRating" text="Rating" prefWidth="70"/>
+                <TableColumn fx:id="colTitle" text="Subject" prefWidth="200"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="colResponse" text="Staff Response" prefWidth="320"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
