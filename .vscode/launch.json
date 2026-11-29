@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Backend (Spring Boot)",
+            "request": "launch",
+            "mainClass": "com.library.LibraryManagementApplication",
+            "projectName": "library-backend",
+            "env": {
+                "DB_USERNAME": "root",
+                "DB_PASSWORD": ""
+            }
+        },
+        {
+            "type": "java",
+            "name": "Launch Frontend (JavaFX)",
+            "request": "launch",
+            "mainClass": "com.library.fx.App",
+            "projectName": "library-frontend"
+        }
+    ]
+}
