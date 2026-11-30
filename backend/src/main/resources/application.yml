@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${PORT:${SERVER_PORT:8080}}
 
 spring:
   application:
@@ -24,6 +24,11 @@ app:
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   seed:
     enabled: ${SEED_ENABLED:true}
+    admin-password: ${SEED_ADMIN_PASSWORD:admin123}
+    librarian-password: ${SEED_LIBRARIAN_PASSWORD:librarian123}
+    student-password: ${SEED_STUDENT_PASSWORD:student123}
+    faculty-password: ${SEED_FACULTY_PASSWORD:faculty123}
+    member-password: ${SEED_MEMBER_PASSWORD:member123}
 
 logging:
   level:

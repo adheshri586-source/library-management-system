@@ -56,14 +56,14 @@ public class DataInitializer implements CommandLineRunner {
             settingsRepository.save(settings);
         }
 
-        seedUser("System Admin", "admin@library.com", "admin123", Role.ADMIN, "ADM-001", "555-0100");
-        seedUser("Clara Vance", "librarian@library.com", "librarian123", Role.LIBRARIAN, "LIB-001", "555-0101");
-        seedStudent("Rohan Sharma", "student@library.com", "student123", "STU-1001", "9876543210",
+        seedUser("System Admin", "admin@library.com", appProperties.getSeed().getAdminPassword(), Role.ADMIN, "ADM-001", "555-0100");
+        seedUser("Clara Vance", "librarian@library.com", appProperties.getSeed().getLibrarianPassword(), Role.LIBRARIAN, "LIB-001", "555-0101");
+        seedStudent("Rohan Sharma", "student@library.com", appProperties.getSeed().getStudentPassword(), "STU-1001", "9876543210",
                 "Rajesh Sharma", "UNIV/2026/CS/101", "Male", "Computer Science", "B.Tech", "3rd Year", "Sem 5",
                 "Uttar Pradesh", "Lucknow", "123456789012");
-        seedUser("Dr. Alex Morgan", "faculty@library.com", "faculty123", Role.FACULTY, "FAC-1001", "555-0102");
-        seedUser("Alex Morgan", "member@library.com", "member123", Role.STUDENT, "MEM-1001", "555-0102");
-        seedUser("Priya Sharma", "priya@library.com", "member123", Role.STUDENT, "MEM-1002", "555-0103");
+        seedUser("Dr. Alex Morgan", "faculty@library.com", appProperties.getSeed().getFacultyPassword(), Role.FACULTY, "FAC-1001", "555-0102");
+        seedUser("Alex Morgan", "member@library.com", appProperties.getSeed().getMemberPassword(), Role.STUDENT, "MEM-1001", "555-0102");
+        seedUser("Priya Sharma", "priya@library.com", appProperties.getSeed().getMemberPassword(), Role.STUDENT, "MEM-1002", "555-0103");
 
         Category cs = seedCategory("Computer Science", "Software engineering, algorithms, databases, and systems");
         Category lit = seedCategory("Literature", "Classic and contemporary fiction and literary works");

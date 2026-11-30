@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: library-management-system-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVER_PORT
+        value: "10000"
+      - key: SEED_ENABLED
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_PASSWORD
+        generateValue: true
+      - key: SEED_LIBRARIAN_PASSWORD
+        generateValue: true
+      - key: SEED_STUDENT_PASSWORD
+        generateValue: true
+      - key: SEED_FACULTY_PASSWORD
+        generateValue: true
+      - key: SEED_MEMBER_PASSWORD
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
