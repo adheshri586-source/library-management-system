@@ -1,5 +1,7 @@
 # Athena Library Management System
 
+Repository: `library-management-system`
+
 A full-stack Library Management System with a **JavaFX** desktop frontend (FXML + CSS) and a **Spring Boot** REST API backend backed by **MySQL** and **Spring Data JPA / Hibernate**.
 
 ## Project Structure
@@ -119,3 +121,4 @@ This repository is already configured with a `.gitignore` and ready for GitHub:
    git branch -M main
    git push -u origin main
    ```
+# library-management-system
